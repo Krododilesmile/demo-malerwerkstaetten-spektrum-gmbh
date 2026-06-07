@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malerwerkstätten Spektrum GmbH – Ihr Maler- und Lackierbetrieb</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --c1: #2980B9;
+    --c2: #16A085;
+    --dark: #1a1a2e;
+    --text: #333;
+    --light: #f8f9fa;
+  }
+
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: var(--text); line-height: 1.6; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(255,255,255,0.97); backdrop-filter: blur(10px);
+    padding: 16px 40px; display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+  }
+  .logo { font-size: 1.4em; font-weight: 800; color: var(--c1); letter-spacing: -0.5px; }
+  nav ul { display: flex; gap: 30px; list-style: none; }
+  nav a { text-decoration: none; color: var(--text); font-weight: 500; transition: color .2s; }
+  nav a:hover { color: var(--c1); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 120px 20px 60px;
+    background: linear-gradient(135deg, var(--c1) 0%, var(--c2) 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero h1 { font-size: clamp(2.5em, 6vw, 4.5em); color: #fff; font-weight: 900; line-height: 1.1; margin-bottom: 20px; }
+  .hero p { font-size: clamp(1em, 2.5vw, 1.4em); color: rgba(255,255,255,0.9); max-width: 600px; margin: 0 auto 40px; }
+  .btn {
+    display: inline-block; padding: 16px 48px; border-radius: 50px;
+    font-weight: 700; font-size: 1.05em; text-decoration: none; transition: transform .2s, box-shadow .2s;
+  }
+  .btn-white { background: #fff; color: var(--c1); }
+  .btn-white:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+
+  /* SECTIONS */
+  section { padding: 90px 20px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-title { text-align: center; margin-bottom: 60px; }
+  .section-title h2 { font-size: 2.4em; font-weight: 800; color: var(--dark); }
+  .section-title p { color: #666; margin-top: 12px; font-size: 1.05em; }
+  .divider { width: 60px; height: 4px; background: linear-gradient(90deg, var(--c1), var(--c2)); border-radius: 2px; margin: 16px auto 0; }
+
+  /* LEISTUNGEN */
+  #leistungen { background: var(--light); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px; }
+  .service-card {
+    background: #fff; border-radius: 16px; padding: 36px 28px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: transform .25s, box-shadow .25s; text-align: center;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+  .service-icon { font-size: 2.8em; margin-bottom: 16px; }
+  .service-card h3 { font-size: 1.2em; font-weight: 700; color: var(--dark); margin-bottom: 10px; }
+  .service-card p { color: #666; font-size: 0.95em; }
+
+  /* ÜBER UNS */
+  #ueber-uns .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .about-visual {
+    background: linear-gradient(135deg, var(--c1), var(--c2));
+    border-radius: 20px; height: 350px; display: flex; align-items: center;
+    justify-content: center; font-size: 6em;
+  }
+  .about-text h2 { font-size: 2.2em; font-weight: 800; color: var(--dark); margin-bottom: 20px; }
+  .about-text p { color: #555; margin-bottom: 16px; }
+  .check-list { list-style: none; margin-top: 20px; }
+  .check-list li { padding: 8px 0; color: #444; display: flex; align-items: center; gap: 10px; }
+  .check-list li::before { content: '✓'; color: var(--c1); font-weight: 700; font-size: 1.1em; }
+
+  /* KONTAKT */
+  #kontakt { background: var(--dark); }
+  #kontakt .section-title h2 { color: #fff; }
+  #kontakt .section-title p { color: rgba(255,255,255,0.7); }
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; margin-top: 10px; }
+  .contact-card {
+    background: rgba(255,255,255,0.06); border-radius: 16px; padding: 32px 24px;
+    text-align: center; color: #fff; border: 1px solid rgba(255,255,255,0.1);
+  }
+  .contact-card .icon { font-size: 2.2em; margin-bottom: 12px; }
+  .contact-card h3 { font-size: 0.9em; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.5); margin-bottom: 10px; }
+  .contact-card p { font-size: 1.05em; font-weight: 600; }
+  .contact-card a { color: #fff; text-decoration: none; }
+
+  /* FOOTER */
+  footer {
+    background: #111; color: rgba(255,255,255,0.5); text-align: center;
+    padding: 24px 20px; font-size: 0.85em;
+  }
+
+  /* BANNER */
+  .demo-banner {
+    position: fixed; bottom: 0; width: 100%; z-index: 999;
+    background: linear-gradient(90deg, var(--c1), var(--c2));
+    color: #fff; text-align: center; padding: 14px 20px;
+    font-size: 0.95em; font-weight: 600; box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+  }
+  .demo-banner span { opacity: 0.85; }
+
+  @media (max-width: 768px) {
+    nav ul { display: none; }
+    #ueber-uns .about-grid { grid-template-columns: 1fr; }
+    .about-visual { height: 200px; font-size: 4em; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Malerwerkstätten Spektrum GmbH</div>
+  <ul>
+    <li><a href="#leistungen">Leistungen</a></li>
+    <li><a href="#ueber-uns">Über uns</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Malerwerkstätten Spektrum GmbH</h1>
+    <p>Ihr Maler- und Lackierbetrieb in Dresden – Qualität, die man sieht.</p>
+    <a href="#kontakt" class="btn btn-white">Jetzt Kontakt aufnehmen</a>
+  </div>
+</section>
+
+<section id="leistungen">
+  <div class="container">
+    <div class="section-title">
+      <h2>Unsere Leistungen</h2>
+      <div class="divider"></div>
+      <p>Was wir für Sie tun können</p>
+    </div>
+    <div class="services-grid">
+      
+      <div class="service-card">
+        <div class="service-icon">🖌️</div>
+        <h3>Innenanstrich</h3>
+        <p>Wände, Decken & Türen</p>
+      </div>
+      
+      <div class="service-card">
+        <div class="service-icon">🏠</div>
+        <h3>Außenanstrich</h3>
+        <p>Fassaden professionell streichen</p>
+      </div>
+      
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <h3>Tapezierarbeiten</h3>
+        <p>Jedes Muster, jede Qualität</p>
+      </div>
+      
+      <div class="service-card">
+        <div class="service-icon">✨</div>
+        <h3>Lackierarbeiten</h3>
+        <p>Hochglanz oder matt</p>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<section id="ueber-uns">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">🎨</div>
+      <div class="about-text">
+        <h2>Über Malerwerkstätten Spektrum GmbH</h2>
+        <p>Ob frischer Anstrich, kreative Gestaltung oder aufwendige Restaurierung – wir bringen Farbe in Ihr Leben. Unser eingespieltes Team arbeitet sauber, schnell und zu fairen Preisen.</p>
+        <ul class="check-list">
+          
+          <li>Ausgebildete Fachkräfte</li>
+          
+          <li>Hochwertige Materialien</li>
+          
+          <li>Pünktliche Fertigstellung</li>
+          
+          <li>Saubere Arbeitsweise</li>
+          
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kontakt">
+  <div class="container">
+    <div class="section-title">
+      <h2>Kontakt</h2>
+      <div class="divider"></div>
+      <p>Wir freuen uns auf Ihre Anfrage</p>
+    </div>
+    <div class="contact-grid">
+      
+      <div class="contact-card">
+        <div class="icon">📞</div>
+        <h3>Telefon</h3>
+        <p><a href="tel:0371 4 44 45 10">0371 4 44 45 10</a></p>
+      </div>
+      
+      <div class="contact-card">
+        <div class="icon">📍</div>
+        <h3>Adresse</h3>
+        <p>dresden</p>
+      </div>
+      <div class="contact-card">
+        <div class="icon">🕐</div>
+        <h3>Öffnungszeiten</h3>
+        <p>Mo–Fr: 8:00–18:00 Uhr</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2024 Malerwerkstätten Spektrum GmbH – dresden</p>
+</footer>
+
+<div class="demo-banner">
+  🌐 <strong>DEMO-WEBSITE</strong> &nbsp;|&nbsp; <span>Diese Seite wurde speziell für Malerwerkstätten Spektrum GmbH erstellt. Interesse? Kontakt: philipp@alfredswww.de</span>
+</div>
+
+</body>
+</html>
